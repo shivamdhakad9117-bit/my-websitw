@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitGuide Pro - Advanced Fitness Advisor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease;
+        }
+
+        header h1 {
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-card h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .radio-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 10px 16px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: auto;
+            margin-top: 0;
+            font-size: 0.9em;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .results-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease 0.2s both;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .results-card.show {
+            display: block;
+        }
+
+        .results-card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-box .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .stat-box .value {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+
+        .section p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .goal-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .exercise-item {
+            background: #f0f4ff;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #764ba2;
+        }
+
+        .exercise-item strong {
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .exercise-item span {
+            color: #666;
+            font-size: 0.95em;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .explanation-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin: 15px 0;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .explanation-box strong {
+            color: #2196F3;
+        }
+
+        .intensity-level {
+            background: #fff3e0;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            color: #e65100;
+        }
+
+        .food-source {
+            background: #f3e5f5;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 8px 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .food-icon {
+            font-weight: 600;
+            min-width: 30px;
+        }
+
+        .food-list {
+            flex: 1;
+        }
+
+        .food-list strong {
+            color: #6a1b9a;
+        }
+
+        .progress-stat {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .progress-stat .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .progress-stat .value {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .skill-progression {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            margin: 10px 0;
+        }
+
+        .skill-progression strong {
+            color: #2e7d32;
+        }
+
+        .cali-exercise {
+            background: #fff9c4;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid #fbc02d;
+        }
+
+        .cali-exercise h4 {
+            color: #f57f17;
+            margin-bottom: 8px;
+        }
+
+        .error {
+            color: #e74c3c;
+            background: #fadbd8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-container {
+                gap: 5px;
+            }
+
+            .tab-button {
+                padding: 8px 12px;
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💪 FitGuide Pro</h1>
+            <p>Advanced Fitness Planning & Tracking</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-card">
+                <h2>Your Details</h2>
+
+                <div class="tab-container">
+                    <button class="tab-button active" onclick="switchTab('workout')">🏋️ Workout</button>
+                    <button class="tab-button" onclick="switchTab('calories')">🔥 Calories</button>
+                    <button class="tab-button" onclick="switchTab('macros')">🥗 Macros</button>
+                    <button class="tab-button" onclick="switchTab('progress')">📊 Progress</button>
+                    <button class="tab-button" onclick="switchTab('calisthenics')">🤸 Calisthenics</button>
+                </div>
+
+                <div class="error" id="error"></div>
+
+                <!-- WORKOUT TAB -->
+                <div id="workout" class="tab-content active">
+                    <form id="fitnessForm">
+                        <div class="form-group">
+                            <label for="age">Age (years)</label>
+                            <input type="number" id="age" min="15" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" min="30" max="200" step="0.1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" min="100" max="250" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                                <option value="">Select...</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">Experience Level</label>
+                            <select id="experience" required>
+                                <option value="">Select...</option>
+                                <option value="beginner">Beginner (0-6 months)</option>
+                                <option value="intermediate">Intermediate (6-24 months)</option>
+                                <option value="advanced">Advanced (2+ years)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Current Goal</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="bulk" name="goal" value="bulk" required>
+                                    <label for="bulk">Bulk</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="cut" name="goal" value="cut" required>
+                                    <label for="cut">Cut</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="strength" name="goal" value="strength" required>
+                                    <label for="strength">Strength</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="boxing" name="goal" value="boxing" required>
+                                    <label for="boxing">Boxing</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="daysPerWeek">Days Available Per Week</label>
+                            <select id="daysPerWeek" required>
+                                <option value="">Select...</option>
+                                <option value="3">3 days</option>
+                                <option value="4">4 days</option>
+                                <option value="5">5 days</option>
+                                <option value="6">6 days</option>
+                            </select>
+                        </div>
+
+                        <button type="submit">Get My Plan 🎯</button>
+                    </form>
+                </div>
+
+                <!-- CALORIES TAB -->
+                <div id="calories" class="tab-content">
+                    <form id="calorieForm" onsubmit="calculateCalories(event)">
+                        <div class="form-group">
+                            <label for="cal-age">Age (years)</label>
+                            <input type="number" id="cal-age" min="15" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cal-weight">Weight (kg)</label>
+                            <input type="number" id="cal-weight" min="30" max="200" step="0.1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cal-height">Height (cm)</label>
+                            <input type="number" id="cal-height" min="100" max="250" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cal-gender">Gender</label>
+                            <select id="cal-gender" required>
+                                <option value="">Select...</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Workout Intensity</label>
+                            <select id="intensity-level" required>
+                                <option value="">Select...</option>
+                                <option value="light">Light (1-3 days/week, cardio)</option>
+                                <option value="moderate">Moderate (3-4 days/week, weights)</option>
+                                <option value="intense">Intense (5-6 days/week, heavy)</option>
+                                <option value="veryintense">Very Intense (Daily, competition)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit">Calculate 🔢</button>
+                    </form>
+                    <div id="calorieResults"></div>
+                </div>
+
+                <!-- MACROS TAB -->
+                <div id="macros" class="tab-content">
+                    <form id="macroForm" onsubmit="calculateMacros(event)">
+                        <div class="form-group">
+                            <label for="macro-calories">Total Daily Calories</label>
+                            <input type="number" id="macro-calories" min="800" max="5000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="body-weight">Your Weight (kg)</label>
+                            <input type="number" id="body-weight" min="30" max="200" step="0.1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Goal Type</label>
+                            <select id="goal-type" required>
+                                <option value="">Select...</option>
+                                <option value="bulk">Bulk (Muscle Gain)</option>
+                                <option value="cut">Cut (Fat Loss)</option>
+                                <option value="maintain">Maintain</option>
+                            </select>
+                        </div>
+
+                        <button type="submit">Calculate 📊</button>
+                    </form>
+                    <div id="macroResults"></div>
+                </div>
+
+                <!-- PROGRESS TAB -->
+                <div id="progress" class="tab-content">
+                    <form id="progressForm" onsubmit="trackProgress(event)">
+                        <div class="form-group">
+                            <label>Starting Push-ups</label>
+                            <input type="number" id="start-pushup" min="0" max="200" placeholder="e.g., 10">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Current Push-ups</label>
+                            <input type="number" id="current-pushup" min="0" max="200" placeholder="e.g., 30">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Starting Pull-ups</label>
+                            <input type="number" id="start-pullup" min="0" max="200" placeholder="e.g., 0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Current Pull-ups</label>
+                            <input type="number" id="current-pullup" min="0" max="200" placeholder="e.g., 8">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Weight Change (kg)</label>
+                            <input type="number" id="weight-change" step="0.1" placeholder="e.g., +5">
+                        </div>
+
+                        <button type="submit">Track Progress 📈</button>
+                    </form>
+                    <div id="progressResults"></div>
+                </div>
+
+                <!-- CALISTHENICS TAB -->
+                <div id="calisthenics" class="tab-content">
+                    <form id="calisthenicsForm" onsubmit="showCalisthenics(event)">
+                        <div class="form-group">
+                            <label>Experience Level</label>
+                            <select id="cali-experience" required>
+                                <option value="">Select...</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Available Days Per Week</label>
+                            <select id="cali-days" required>
+                                <option value="">Select...</option>
+                                <option value="3">3 days</option>
+                                <option value="4">4 days</option>
+                                <option value="5">5 days</option>
+                                <option value="6">6 days</option>
+                            </select>
+                        </div>
+
+                        <button type="submit">Get Calisthenics Plan 🤸</button>
+                    </form>
+                    <div id="calisthenicsResults"></div>
+                </div>
+            </div>
+
+            <div class="results-card" id="resultsCard" style="display:none;">
+                <div id="resultsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        const workoutData = {
+            bulk: {
+                name: "Bulking Phase",
+                explanation: "Your goal is to GAIN MUSCLE MASS by eating in a caloric surplus. You'll lift heavy weights to stimulate muscle growth.",
+                mainAim: "Create muscle fibers by progressive overload - gradually increasing weight or reps each week",
+                beginner: [
+                    { name: "Barbell Squats", sets: "3x8-10", rest: "2-3 min", explanation: "Builds leg size and overall muscle. Use controlled movement." },
+                    { name: "Bench Press", sets: "3x8-10", rest: "2-3 min", explanation: "Primary chest builder. Press explosively, lower slowly." },
+                    { name: "Barbell Rows", sets: "3x8-10", rest: "2-3 min", explanation: "Builds back thickness. Keep chest up, pull to ribs." },
+                    { name: "Deadlifts", sets: "3x5-6", rest: "3-4 min", explanation: "Builds posterior chain. Perfect form is crucial." },
+                    { name: "Dumbbell Curls", sets: "3x10-12", rest: "90 sec", explanation: "Arm isolation. Feel the muscle contract." },
+                    { name: "Tricep Dips", sets: "3x8-10", rest: "90 sec", explanation: "Heavy arm builder. Use parallel bars." }
+                ],
+                nutrition: "Eat 300-500 calories ABOVE maintenance. Protein: 1-1.2g per lb of body weight",
+                timing: "Train 3-4 days per week. Rest 2-3 minutes between heavy sets."
+            },
+            cut: {
+                name: "Cutting Phase",
+                explanation: "Your goal is to LOSE FAT while preserving muscle. You'll eat in a caloric deficit but still lift heavy to keep muscle.",
+                mainAim: "Preserve muscle while creating a caloric deficit of 300-500 calories per day",
+                beginner: [
+                    { name: "Moderate Weight Squats", sets: "3x12-15", rest: "90 sec", explanation: "Higher reps preserve muscle. Adds cardio effect." },
+                    { name: "Bench Press", sets: "3x12-15", rest: "90 sec", explanation: "Maintain strength with higher reps. Less strain on joints." },
+                    { name: "Cable Rows", sets: "3x12-15", rest: "90 sec", explanation: "Back work with controlled movement. Good for definition." },
+                    { name: "Leg Press", sets: "3x15-20", rest: "60 sec", explanation: "Lower weight, higher reps. Good pump effect." },
+                    { name: "Incline Treadmill", sets: "20-30 min", rest: "N/A", explanation: "Low intensity cardio. Preserves muscle better." },
+                    { name: "Battle Ropes", sets: "3x30 sec", rest: "30 sec", explanation: "High intensity finisher. Burns calories fast." }
+                ],
+                nutrition: "Eat 300-500 calories BELOW maintenance. High protein (1-1.2g per lb) to preserve muscle.",
+                timing: "4-5 days per week. Combine weights with cardio for fat loss."
+            },
+            strength: {
+                name: "Strength Training",
+                explanation: "Your goal is to INCREASE YOUR MAXIMUM LIFT. You'll use heavy weight with low reps and complete rest periods.",
+                mainAim: "Maximize neural adaptation and build dense muscle tissue for maximum strength",
+                beginner: [
+                    { name: "Barbell Squats", sets: "5x5", rest: "3-4 min", explanation: "Heavy single joint exercise. Build leg power." },
+                    { name: "Bench Press", sets: "5x5", rest: "3-4 min", explanation: "Main upper body push. Form is everything." },
+                    { name: "Deadlifts", sets: "3x3-5", rest: "4-5 min", explanation: "Ultimate strength builder. Full body engagement." },
+                    { name: "Barbell Rows", sets: "5x5", rest: "3-4 min", explanation: "Back strength development. Pull heavy." },
+                    { name: "Overhead Press", sets: "4x5-6", rest: "3 min", explanation: "Shoulder and arm strength. Requires stability." }
+                ],
+                nutrition: "Eat at maintenance or slight surplus. Protein: 0.8-1g per lb. Focus on recovery.",
+                timing: "3-4 days per week. Rest 4-5 minutes between heavy compound sets."
+            },
+            boxing: {
+                name: "Boxing Training",
+                explanation: "Your goal is to develop SPEED, POWER, and CARDIOVASCULAR ENDURANCE. You'll practice boxing combinations and footwork.",
+                mainAim: "Master boxing fundamentals: stance, footwork, guard position, and punching combinations",
+                techniques: [
+                    { name: "Jab", explanation: "Fastest punch. Thrown with lead hand. Used to set up power shots." },
+                    { name: "Cross", explanation: "Power punch. Rear hand straight down middle. Generates power from rotation." },
+                    { name: "Hook", explanation: "Curved punch. Targets sides. Requires hip rotation and timing." },
+                    { name: "Uppercut", explanation: "Upward punch from inside. Devastating inside fighting tool." }
+                ],
+                beginner: [
+                    { name: "Heavy Bag Work", sets: "5x3 min", rest: "1 min", explanation: "Build power and practice combinations on stationary target." },
+                    { name: "Speed Bag", sets: "4x2 min", rest: "1 min", explanation: "Develop hand-eye coordination and shoulder mobility." },
+                    { name: "Double End Bag", sets: "4x2 min", rest: "1 min", explanation: "Improve timing and reflexes against moving target." },
+                    { name: "Rope Skipping", sets: "5x2 min", rest: "30 sec", explanation: "Build footwork and cardio. Essential for stamina." },
+                    { name: "Shadowboxing", sets: "5x3 min", rest: "1 min", explanation: "Practice form and combinations without equipment." },
+                    { name: "Mitt Work", sets: "5x3 min", rest: "1 min", explanation: "Learn combinations from trainer. Develop accuracy." }
+                ],
+                footwork: "Start with basic stance. Front foot 45 degrees, feet shoulder-width apart. Move with jab-cross rhythm.",
+                combinations: "Basic: Jab-Cross | Jab-Cross-Hook | Jab-Jab-Cross",
+                nutrition: "High carbs for energy (2-3g per lb). Protein for recovery. Hydrate heavily.",
+                timing: "5-6 days per week. Intense cardio training required."
+            }
+        };
+
+        function calculateCalories(e) {
+            e.preventDefault();
+            const age = parseInt(document.getElementById('cal-age').value);
+            const weight = parseFloat(document.getElementById('cal-weight').value);
+            const height = parseInt(document.getElementById('cal-height').value);
+            const gender = document.getElementById('cal-gender').value;
+            const intensity = document.getElementById('intensity-level').value;
+
+            if (!age || !weight || !height || !gender || !intensity) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            let bmr;
+            if (gender === "male") {
+                bmr = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);
+            } else {
+                bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
+            }
+
+            const activityMultipliers = {
+                light: 1.375,
+                moderate: 1.55,
+                intense: 1.725,
+                veryintense: 1.9
+            };
+
+            const intensityDescriptions = {
+                light: { name: "Light", desc: "1-3 days/week, light cardio, low intensity exercise", burn: 300 },
+                moderate: { name: "Moderate", desc: "3-4 days/week, weight training 45-60 min", burn: 500 },
+                intense: { name: "Intense", desc: "5-6 days/week, heavy lifting + cardio", burn: 750 },
+                veryintense: { name: "Very Intense", desc: "Daily training, competition preparation, double sessions", burn: 1000 }
+            };
+
+            const tdee = Math.round(bmr * activityMultipliers[intensity]);
+            const bulk = Math.round(tdee + 500);
+            const cut = Math.round(tdee - 500);
+            const intensityInfo = intensityDescriptions[intensity];
+
+            const html = `
+                <div style="margin-top: 20px;">
+                    <div class="section">
+                        <h3>🔥 Intensity Level: ${intensityInfo.name}</h3>
+                        <p><strong>Description:</strong> ${intensityInfo.desc}</p>
+                        <p><strong>Estimated Extra Calorie Burn:</strong> +${intensityInfo.burn} cal/day</p>
+                    </div>
+
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <div class="label">BMR (Rest)</div>
+                            <div class="value">${Math.round(bmr)}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">TDEE (Daily)</div>
+                            <div class="value">${tdee}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">For Bulk</div>
+                            <div class="value">${bulk}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">For Cut</div>
+                            <div class="value">${cut}</div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3>📌 Understanding Your Calories</h3>
+                        <p><strong>BMR (${Math.round(bmr)} cal):</strong> Calories you burn doing absolutely nothing - just staying alive!</p>
+                        <p><strong>TDEE (${tdee} cal):</strong> Total Daily Energy Expenditure - includes BMR + your activity level</p>
+                        <p><strong>To Bulk (${bulk} cal):</strong> Eat this many to gain muscle. Creates surplus for growth.</p>
+                        <p><strong>To Cut (${cut} cal):</strong> Eat this many to lose fat. Creates deficit while preserving muscle.</p>
+                        <p><strong>To Maintain (${tdee} cal):</strong> Eat this to stay same weight.</p>
+                    </div>
+
+                    <div class="section" style="background: #e8f5e9; border-left-color: #4caf50;">
+                        <h3>💡 Calorie Tips</h3>
+                        <p>✓ Adjust every 2 weeks based on progress</p>
+                        <p>✓ 1kg of fat ≈ 7,700 calories</p>
+                        <p>✓ Track food with MyFitnessPal app</p>
+                        <p>✓ Eat more on high-intensity days</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('calorieResults').innerHTML = html;
+        }
+
+        function calculateMacros(e) {
+            e.preventDefault();
+            const calories = parseInt(document.getElementById('macro-calories').value);
+            const weight = parseFloat(document.getElementById('body-weight').value);
+            const goal = document.getElementById('goal-type').value;
+
+            if (!calories || !weight || !goal) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            let protein, carbs, fat, splitName;
+
+            if (goal === 'bulk') {
+                protein = weight * 2.2;
+                carbs = (calories - (protein * 4)) * 0.6 / 4;
+                fat = (calories - (protein * 4) - (carbs * 4)) / 9;
+                splitName = 'Bulk (High Protein, High Carbs)';
+            } else if (goal === 'cut') {
+                protein = weight * 2.4;
+                carbs = (calories - (protein * 4)) * 0.45 / 4;
+                fat = (calories - (protein * 4) - (carbs * 4)) / 9;
+                splitName = 'Cut (High Protein, Moderate Carbs)';
+            } else {
+                protein = weight * 1.8;
+                carbs = (calories - (protein * 4)) * 0.5 / 4;
+                fat = (calories - (protein * 4) - (carbs * 4)) / 9;
+                splitName = 'Maintain (Balanced)';
+            }
+
+            const html = `
+                <div style="margin-top: 20px;">
+                    <div class="section">
+                        <h3>🎯 Macro Split: ${splitName}</h3>
+                        <p><strong>Total Calories:</strong> ${calories} kcal/day</p>
+                        <p><strong>Your Weight:</strong> ${weight}kg</p>
+                    </div>
+
+                    <div style="background: #f0f4ff; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                        <p><strong style="color: #667eea;">💪 Protein: ${Math.round(protein)}g</strong></p>
+                        <p style="font-size: 0.9em; color: #666; margin-top: 5px;">${(protein*4).toFixed(0)} calories</p>
+                    </div>
+
+                    <div style="background: #fff3e0; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                        <p><strong style="color: #e65100;">🍚 Carbs: ${Math.round(carbs)}g</strong></p>
+                        <p style="font-size: 0.9em; color: #666; margin-top: 5px;">${(carbs*4).toFixed(0)} calories</p>
+                    </div>
+
+                    <div style="background: #f3e5f5; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                        <p><strong style="color: #6a1b9a;">🥑 Fat: ${Math.round(fat)}g</strong></p>
+                        <p style="font-size: 0.9em; color: #666; margin-top: 5px;">${(fat*9).toFixed(0)} calories</p>
+                    </div>
+
+                    <div class="section">
+                        <h3>🍗 Protein Sources (${Math.round(protein)}g needed)</h3>
+                        <div class="food-source">
+                            <span class="food-icon">🔴</span>
+                            <div class="food-list"><strong>Non-Veg:</strong> Chicken breast, Fish, Eggs, Beef, Turkey, Shrimp</div>
+                        </div>
+                        <div class="food-source">
+                            <span class="food-icon">🟢</span>
+                            <div class="food-list"><strong>Veg:</strong> Lentils, Chickpeas, Tofu, Paneer, Nuts, Seeds, Beans</div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3>🍚 Carb Sources (${Math.round(carbs)}g needed)</h3>
+                        <div class="food-source">
+                            <span class="food-icon">⚪</span>
+                            <div class="food-list"><strong>Good Sources:</strong> Rice, Oats, Sweet Potato, Whole Wheat Bread, Pasta, Beans, Quinoa</div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3>🥑 Fat Sources (${Math.round(fat)}g needed)</h3>
+                        <div class="food-source">
+                            <span class="food-icon">💛</span>
+                            <div class="food-list"><strong>Good Sources:</strong> Olive Oil, Nuts, Avocado, Fatty Fish, Coconut Oil, Peanut Butter, Ghee</div>
+                        </div>
+                    </div>
+
+                    <div class="section" style="background: #e3f2fd; border-left-color: #2196F3;">
+                        <h3>📊 Sample Day Breakdown</h3>
+                        <p><strong>Breakfast:</strong> 2 eggs + 1 cup oats + banana = ${Math.round(calories/4)} cal</p>
+                        <p><strong>Snack:</strong> Protein shake + fruit = ${Math.round(calories/8)} cal</p>
+                        <p><strong>Lunch:</strong> Chicken + rice + veggies = ${Math.round(calories/3)} cal</p>
+                        <p><strong>Snack:</strong> Greek yogurt + nuts = ${Math.round(calories/8)} cal</p>
+                        <p><strong>Dinner:</strong> Fish/Paneer + sweet potato = ${Math.round(calories/4)} cal</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('macroResults').innerHTML = html;
+        }
+
+        function trackProgress(e) {
+            e.preventDefault();
+            const startPushup = parseInt(document.getElementById('start-pushup').value) || 0;
+            const currentPushup = parseInt(document.getElementById('current-pushup').value) || 0;
+            const startPullup = parseInt(document.getElementById('start-pullup').value) || 0;
+            const currentPullup = parseInt(document.getElementById('current-pullup').value) || 0;
+            const weightChange = parseFloat(document.getElementById('weight-change').value) || 0;
+
+            const pushupGain = currentPushup - startPushup;
+            const pullupGain = currentPullup - startPullup;
+
+            let html = `
+                <div style="margin-top: 20px;">
+                    <div class="section">
+                        <h3>🎉 Your Progress!</h3>
+                        <p style="font-size: 1.1em; color: #667eea;"><strong>Amazing dedication! Keep pushing!</strong></p>
+                    </div>
+
+                    <div class="progress-stat">
+                        <div class="label">📈 Push-ups Improvement</div>
+                        <div class="value">${startPushup} → ${currentPushup}</div>
+                        <div style="font-size: 0.9em; margin-top: 8px; opacity: 0.9;">
+                            ${pushupGain > 0 ? `+${pushupGain} reps gained!` : pushupGain < 0 ? `${pushupGain} reps (take rest day)` : 'Keep consistent'}
+                        </div>
+                    </div>
+
+                    <div class="progress-stat">
+                        <div class="label">📈 Pull-ups Improvement</div>
+                        <div class="value">${startPullup} → ${currentPullup}</div>
+                        <div style="font-size: 0.9em; margin-top: 8px; opacity: 0.9;">
+                            ${pullupGain > 0 ? `+${pullupGain} reps gained!` : pullupGain < 0 ? `${pullupGain} reps (rest more)` : 'Keep training'}
+                        </div>
+                    </div>
+
+                    <div class="progress-stat">
+                        <div class="label">⚖️ Weight Change</div>
+                        <div class="value">${weightChange > 0 ? '+' : ''}${weightChange.toFixed(1)} kg</div>
+                        <div style="font-size: 0.9em; margin-top: 8px; opacity: 0.9;">
+                            ${weightChange > 0 ? 'Muscle gain phase' : weightChange < 0 ? 'Fat loss phase' : 'Maintaining weight'}
+                        </div>
+                    </div>
+
+                    <div class="section" style="background: #e8f5e9; border-left-color: #4caf50;">
+                        <h3>💪 Total Strength Gains</h3>
+                        <p><strong>Combined Reps:</strong> ${pushupGain + pullupGain} additional reps!</p>
+                        <p>Push-ups increased: ${Math.round((pushupGain/Math.max(startPushup,1))*100)}%</p>
+                        <p>Pull-ups increased: ${Math.round((pullupGain/Math.max(startPullup,1))*100)}%</p>
+                    </div>
+
+                    <div class="section" style="background: #fff3e0; border-left-color: #fbc02d;">
+                        <h3>🎯 Next Goals</h3>
+                        <p>✓ Aim for +5 more reps each month</p>
+                        <p>✓ Maintain consistent training schedule</p>
+                        <p>✓ Increase difficulty with variations</p>
+                        <p>✓ Track weekly to monitor consistency</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('progressResults').innerHTML = html;
+        }
+
+        function showCalisthenics(e) {
+            e.preventDefault();
+            const experience = document.getElementById('cali-experience').value;
+            const days = document.getElementById('cali-days').value;
+
+            const calisthenicsData = {
+                beginner: {
+                    intro: "🤸 Calisthenics Basics - Use Only Body Weight!",
+                    exercises: [
+                        { name: "Push-ups", reps: "3x5-10", explanation: "Start on knees if needed. Builds chest, shoulders, triceps." },
+                        { name: "Squats", reps: "3x15-20", explanation: "No weights needed. Perfect form: chest up, knees tracking toes." },
+                        { name: "Lunges", reps: "3x10 each leg", explanation: "Single leg strength. Step forward, lower hips." },
+                        { name: "Planks", time: "3x20-30 sec", explanation: "Core foundation. Keep body straight as board." },
+                        { name: "Dips (Chair)", reps: "3x5-10", explanation: "Use sturdy chair. Builds triceps." },
+                        { name: "Inverted Rows", reps: "3x5-10", explanation: "Use table. Great for back with minimal equipment." }
+                    ],
+                    skills: [
+                        { skill: "Handstand Basics", training: "Wall holds - 3x20 seconds daily. Build shoulder strength first." },
+                        { skill: "L-Sit Progression", training: "Practice on ground first - 3x10 seconds. Builds core." },
+                        { skill: "Muscle-Up Progression", training: "Master pull-ups and dips first before combining." }
+                    ],
+                    schedule: `
+                        <div class="skill-progression">
+                            <strong>Day 1 (Push Day):</strong> Push-ups, Dips, Planks
+                        </div>
+                        <div class="skill-progression">
+                            <strong>Day 2 (Leg Day):</strong> Squats, Lunges, Calf Raises
+                        </div>
+                        <div class="skill-progression">
+                            <strong>Day 3 (Pull Day):</strong> Inverted Rows, (Assisted Pull-ups if available)
+                        </div>
+                    `,
+                    tips: "Rest 2-3 minutes between sets. Focus on FORM over reps. Increase reps before difficulty."
+                },
+                intermediate: {
+                    intro: "🤸 Advanced Calisthenics - Build Skills!",
+                    exercises: [
+                        { name: "Wide Push-ups", reps: "4x8-12", explanation: "Harder variation. Shifts load to chest." },
+                        { name: "Single Leg Squats", reps: "3x8-12 each leg", explanation: "Ultimate leg strength. Assisted with band if needed." },
+                        { name: "Pike Push-ups", reps: "3x10-15", explanation: "Shoulder emphasis. Great for handstand prep." },
+                        { name: "Archer Push-ups", reps: "3x5 each side", explanation: "One-arm push-up progression." },
+                        { name: "Pull-ups", reps: "4x5-8", explanation: "Full pull-up. Assisted if needed." },
+                        { name: "Dips (Bars)", reps: "4x6-10", explanation: "Full body dip. Harder than chair dips." }
+                    ],
+                    skills: [
+                        { skill: "Handstand Hold", training: "Wall holds - 3x30-60 seconds. Work on balance daily." },
+                        { skill: "L-Sit Hold", training: "Bench L-sit - 3x20-30 seconds. Build to 60 seconds." },
+                        { skill: "Muscle-Up", training: "Combine strong pull-up + dip. Practice transitions." }
+                    ],
+                    schedule: `
+                        <div class="skill-progression">
+                            <strong>Day 1 (Push Focus):</strong> Push-ups, Pike Push-ups, Dips
+                        </div>
+                        <div class="skill-progression">
+                            <strong>Day 2 (Legs):</strong> Single Leg Squats, Pistol Squat Negatives
+                        </div>
+                        <div class="skill-progression">
+                            <strong>Day 3 (Pull):</strong> Pull-ups, Chin-ups, Rows
+                        </div>
+                        <div class="skill-progression">
+                            <strong>Day 4 (Skills):</strong> Handstand, L-sit, Muscle-up progressions
+                        </div>
+                    `,
+                    tips: "Focus on skill development. Practice handstands 15-20 min daily. Work on weaknesses."
+                },
+                advanced: {
+                    intro: "🤸 Elite Calisthenics - Master Movements!",
+                    exercises: [
+                        { name: "One-Arm Push-ups", reps: "4x5-8", explanation: "Extreme chest/shoulder/tricep strength." },
+                        { name: "Pistol Squats", reps: "4x5-8 each leg", explanation: "Full range single leg squat. Extreme balance." },
+                        { name: "Pseudo Planche Push-ups", reps: "4x5-10", explanation: "Planche progression. Horizontal push." },
+                        { name: "Front Lever Holds", time: "4x10-30 sec", explanation: "Advanced pulling skill. Requires years." },
+                        { name: "Weighted Pull-ups", reps: "4x5-8", explanation: "Add weight belt for strength." },
+                        { name: "Ring Dips", reps: "4x8-12", explanation: "Unstable surface builds stability." }
+                    ],
+                    skills: [
+                        { skill: "Planche Hold", training: "Advanced hold progression. Can take 6-12 months to master." },
+                        { skill: "Front Lever", training: "Extreme strength skill. Requires dedicated training." },
+                        { skill: "Back Lever", training: "Master front lever first. Explosive pulling power." }
+                    ],
+                    schedule: `
+                        <div class="skill-progression">
+                            <strong>Day 1 (Strength Push):</strong> One-arm push-ups, Planche progressions
+                        </div>
+                        <div class="skill-progression">
+                            <strong>Day 2 (Leg Strength):</strong> Pistol squats, Nordic curls
+                        </div>
+                        <div class="skill-progression">
+                            <strong>Day 3 (Strength Pull):</strong> Front lever, Weighted pull-ups
+                        </div>
+                        <div class="skill-progression">
+                            <strong>Day 4 (Skill Work):</strong> Handstand transitions, movement flow
+                        </div>
+                        <div class="skill-progression">
+                            <strong>Day 5 (Conditioning):</strong> Muscle-ups, Ring work, combinations
+                        </div>
+                    `,
+                    tips: "At this level, focus on skill development and strength. Train movements 5-6 days/week. Recovery is critical."
+                }
+            };
+
+            const caliData = calisthenicsData[experience];
+
+            let html = `
+                <div style="margin-top: 20px;">
+                    <div class="section">
+                        <h3>${caliData.intro}</h3>
+                        <p><strong>Training Days Per Week:</strong> ${days}</p>
+                    </div>
+
+                    <div class="section" style="background: #fce4ec; border-left-color: #e91e63;">
+                        <h3>💡 What is Calisthenics?</h3>
+                        <p>Calisthenics uses ONLY YOUR BODY WEIGHT for resistance. No gym needed! You can train anywhere - parks, home, beaches.</p>
+                        <p><strong>Benefits:</strong> Functional strength, flexibility, skill development, and low injury risk.</p>
+                    </div>
+
+                    <div class="section" style="background: #e1f5fe; border-left-color: #0288d1;">
+                        <h3>🏋️ Core Exercises for Your Level</h3>
+            `;
+
+            caliData.exercises.forEach(ex => {
+                const repsDisplay = ex.reps || ex.time;
+                html += `
+                    <div class="cali-exercise">
+                        <h4>${ex.name}</h4>
+                        <p><strong>Prescription:</strong> ${repsDisplay}</p>
+                        <p><strong>Why:</strong> ${ex.explanation}</p>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+
+                    <div class="section" style="background: #f3e5f5; border-left-color: #7b1fa2;">
+                        <h3>🎯 Skills to Learn</h3>
+            `;
+
+            caliData.skills.forEach(skill => {
+                html += `
+                    <div class="skill-progression">
+                        <strong>${skill.skill}:</strong>
+                        <p>${skill.training}</p>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+
+                    <div class="section" style="background: #e8f5e9; border-left-color: #4caf50;">
+                        <h3>📅 Weekly Schedule (${days} days)</h3>
+                        ${caliData.schedule}
+                    </div>
+
+                    <div class="section" style="background: #fff3e0; border-left-color: #fbc02d;">
+                        <h3>🔥 Important Tips</h3>
+                        <p>✓ ${caliData.tips}</p>
+                        <p>✓ Warm up 5-10 minutes before training</p>
+                        <p>✓ Progressive overload: more reps, then harder variations</p>
+                        <p>✓ Rest days are when you build muscle - take them seriously</p>
+                        <p>✓ Video your form to check technique</p>
+                        <p>✓ Join calisthenics communities for motivation</p>
+                    </div>
+
+                    <div class="section" style="background: #e3f2fd; border-left-color: #2196F3;">
+                        <h3>📊 Progression Path</h3>
+                        <p><strong>Month 1-2:</strong> Build foundation. Perfect basic form.</p>
+                        <p><strong>Month 3-4:</strong> Increase reps. Start skill work.</p>
+                        <p><strong>Month 5-6:</strong> Master variations. Advanced progressions.</p>
+                        <p><strong>Month 6+:</strong> Combine skills. Create flow. Challenge yourself.</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('calisthenicsResults').innerHTML = html;
+        }
+
+        document.getElementById('fitnessForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const errorDiv = document.getElementById('error');
+            errorDiv.classList.remove('show');
+
+            const age = parseInt(document.getElementById('age').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseInt(document.getElementById('height').value);
+            const gender = document.getElementById('gender').value;
+            const experience = document.getElementById('experience').value;
+            const goal = document.querySelector('input[name="goal"]:checked').value;
+            const daysPerWeek = parseInt(document.getElementById('daysPerWeek').value);
+
+            if (!age || !weight || !height || !gender || !experience || !goal || !daysPerWeek) {
+                errorDiv.textContent = '❌ Please fill in all fields';
+                errorDiv.classList.add('show');
+                return;
+            }
+
+            const goalData = workoutData[goal];
+
+            let html = `
+                <h2>${goalData.name}</h2>
+                
+                <div class="section">
+                    <h3>📋 What You Should Do</h3>
+                    <p>${goalData.explanation}</p>
+                </div>
+
+                <div class="section" style="background: #e3f2fd; border-left-color: #2196F3;">
+                    <h3>🎯 Main Aim</h3>
+                    <p>${goalData.mainAim}</p>
+                </div>
+            `;
+
+            if (goal === 'boxing') {
+                html += `
+                    <div class="section" style="background: #ffe0b2; border-left-color: #ff6f00;">
+                        <h3>🥊 Boxing Techniques to Learn</h3>
+                `;
+                goalData.techniques.forEach(tech => {
+                    html += `
+                        <div class="exercise-item" style="background: #fff3e0; border-left-color: #ff6f00;">
+                            <strong>${tech.name}</strong>
+                            <span>${tech.explanation}</span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+
+                html += `
+                    <div class="section" style="background: #f3e5f5; border-left-color: #7b1fa2;">
+                        <h3>🏃 Footwork Fundamentals</h3>
+                        <p>${goalData.footwork}</p>
+                    </div>
+
+                    <div class="section" style="background: #fce4ec; border-left-color: #e91e63;">
+                        <h3>🥋 Basic Combinations</h3>
+                        <p>${goalData.combinations}</p>
+                    </div>
+                `;
+            }
+
+            html += `
+                <div class="section">
+                    <h3>💪 ${experience.charAt(0).toUpperCase() + experience.slice(1)} Level Exercises</h3>
+            `;
+
+            goalData[experience].forEach(ex => {
+                html += `
+                    <div class="exercise-item">
+                        <strong>${ex.name}</strong>
+                        <span>📊 ${ex.sets} | ⏱️ Rest: ${ex.rest}</span>
+                        <span style="display: block; margin-top: 8px; color: #2196F3; font-style: italic;">💡 ${ex.explanation}</span>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            html += `
+                <div class="section" style="background: #fff3e0; border-left-color: #fbc02d;">
+                    <h3>⏰ Training Timing</h3>
+                    <p>${goalData.timing}</p>
+                </div>
+
+                <div class="section" style="background: #e8f5e9; border-left-color: #4caf50;">
+                    <h3>🍽️ Nutrition for ${goalData.name}</h3>
+                    <p>${goalData.nutrition}</p>
+                </div>
+
+                <div class="section" style="background: #e3f2fd; border-left-color: #2196F3;">
+                    <h3>📌 Key Success Factors</h3>
+                    <p>✓ <strong>Consistency:</strong> Train on your schedule 3+ days/week</p>
+                    <p>✓ <strong>Progressive Overload:</strong> Increase weight or reps weekly</p>
+                    <p>✓ <strong>Recovery:</strong> Sleep 7-9 hours daily</p>
+                    <p>✓ <strong>Nutrition:</strong> Eat according to your goal</p>
+                    <p>✓ <strong>Hydration:</strong> Drink 3-4 liters daily</p>
+                    <p>✓ <strong>Form Over Ego:</strong> Perfect technique prevents injury</p>
+                </div>
+            `;
+
+            document.getElementById('resultsContent').innerHTML = html;
+            document.getElementById('resultsCard').style.display = 'block';
+            window.scrollTo({ behavior: 'smooth', top: 0 });
+        });
+    </script>
+</body>
+</html>
